@@ -92,3 +92,11 @@ print("\nMost FAKE words:")
 for i in idx3[-15:]:
     print(words3[i], round(coefs3[i], 2))
 # %%
+df_out=df[["text_clean2", "label"]].rename(columns={"text_clean2": "text"})
+df_out.to_csv("../data/clean.csv", index=False)
+print(df_out.shape)
+# %%
+import os
+print(os.path.getsize("../data/clean.csv") / 1e6, "MB")
+print(pd.read_csv("../data/clean.csv").shape)
+# %%
